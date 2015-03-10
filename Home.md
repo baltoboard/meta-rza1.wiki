@@ -41,17 +41,17 @@ Checkout proper meta-rza1 branch
     # come back to the "poky" directory for next steps
     cd ..
 
-Initialize build directory with name build-atmel for instance:
+Initialize build directory with a name:
 
-    source oe-init-build-env build-rza1
+    source oe-init-build-env <your_build_directory>
 
-Your environment is setup and you can now run commands from the build-rza1 directory.
+Your environment is setup and you can now run commands from the build directory.
 
 ## Environment configuration
 
 Add meta-rza1 layer to bblayer configuration file by editing the conf/bblayers.conf file:
 
-    # LAYER_CONF_VERSION is increased each time build-rza1/conf/bblayers.conf
+    # LAYER_CONF_VERSION is increased each time build/conf/bblayers.conf
     # changes incompatibly
     LCONF_VERSION = "6"
     
@@ -98,3 +98,4 @@ Build directfb demo image:
 
     bitbake balto-directfb-demo-image
 
+All the output files will be located in <your_build_directory>/tmp/deploy/images/balto-xip/
