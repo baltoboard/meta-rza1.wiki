@@ -1,0 +1,100 @@
+# Yocto build instuctions
+
+## Prerequisites
+
+A step-by-step comprehensive installation is explained in the [Yocto Project Quick Start](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#super-user).
+
+The following lines have to be considered as an add-on that is RZ/A1 specific or that can facilitate your setup.
+
+Here are the reference pages for setting up a Yocto building environment: [What You Need and How You Get It](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#yp-resources). 
+
+## Clone the source scripts
+
+Clone yocto/poky git repository
+
+    git clone git://git.yoctoproject.org/poky
+
+Checkout proper tag, here we specify dizzy
+
+    cd poky
+    git checkout remotes/origin/dizzy -b dizzy_rza1
+
+Clone meta-openembedded git repository
+
+    git clone git://git.openembedded.org/meta-openembedded
+
+Checkout proper meta-openembedded branch
+
+    cd meta-openembedded
+    git checkout remotes/origin/dizzy -b dizzy_rza1
+    # come back to the "poky" directory for next steps
+    cd ..
+
+Clone meta-rza1 layer:
+
+    git clone http://github.com/baltoboard/meta-rza1
+
+Checkout proper meta-rza1 branch
+
+    cd meta-rza1
+    git checkout origin/master -b my_branch
+    # come back to the "poky" directory for next steps
+    cd ..
+
+Initialize build directory with name build-atmel for instance:
+
+    source oe-init-build-env build-rza1
+
+Your environment is setup and you can now run commands from the build-rza1 directory.
+
+## Prerequisites
+
+Add meta-rza1 layer to bblayer configuration file by editing the conf/bblayers.conf file:
+
+    # LAYER_CONF_VERSION is increased each time build-rza1/conf/bblayers.conf
+    # changes incompatibly
+    LCONF_VERSION = "6"
+    
+    BBPATH = "${TOPDIR}"
+    BBFILES ?= ""
+    
+    BBLAYERS ?= " \
+      <your_workspace_location>/poky/meta \
+      <your_workspace_location>/poky/meta-yocto \
+      <your_workspace_location>/poky/meta-yocto-bsp \
+      <your_workspace_location>/poky/meta-openembedded/meta-oe \
+      <your_workspace_location>/poky/meta-openembedded/meta-webserver \
+      <your_workspace_location>/poky/meta-rza1 \
+      "
+
+Edit local.conf file to specify the machine, location of source archives and package type (rpm, deb or ipk):
+
+    [...]
+    MACHINE ??= "balto-xip"
+    [...]
+    DL_DIR ?= "<your_download_directory_path>"
+
+Here are the machines that are supported:
+
+    MACHINE ??= "balto-xip"
+    MACHINE ??= "balto"
+    MACHINE ??= "rskrza1-xip"
+    MACHINE ??= "rskrza1"
+
+When buildinf for XIP the following settings are also needed
+
+    TCLIBC ?= 'uclibc'
+    DISTRO ?= 'poky-tiny'
+    DISTRO_FEATURES_append += " directfb"
+
+We found that additional local.conf changes are needed for adding packages as libav. You can add the following line at the end of the file:
+
+    [...]
+    LICENSE_FLAGS_WHITELIST += "commercial"
+
+## Start building
+
+Build directfb demo image:
+
+    bitbake balto-directfb-demo-image
+
