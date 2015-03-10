@@ -1,5 +1,3 @@
-# Yocto build instructions
-
 ## Prerequisites
 
 A step-by-step comprehensive installation is explained in the [Yocto Project Quick Start](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#super-user).
