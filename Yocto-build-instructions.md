@@ -96,4 +96,6 @@ Build directfb demo image:
 
     bitbake balto-directfb-demo-image
 
-All the output files will be located in "<your_build_directory>/tmp/deploy/images/balto-xip/"
+All the output files will be located in 
+
+    <your_build_directory>/tmp/deploy/images/balto-xip/
