@@ -1,4 +1,4 @@
-# Yocto build instuctions
+# Yocto build instructions
 
 ## Prerequisites
 
@@ -47,7 +47,7 @@ Initialize build directory with name build-atmel for instance:
 
 Your environment is setup and you can now run commands from the build-rza1 directory.
 
-## Prerequisites
+## Environment configuration
 
 Add meta-rza1 layer to bblayer configuration file by editing the conf/bblayers.conf file:
 
