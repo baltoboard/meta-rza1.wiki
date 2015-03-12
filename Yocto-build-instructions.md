@@ -4,7 +4,9 @@ A step-by-step comprehensive installation is explained in the [Yocto Project Qui
 
 The following lines have to be considered as an add-on that is RZ/A1 specific or that can facilitate your setup.
 
-Here are the reference pages for setting up a Yocto building environment: [What You Need and How You Get It](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#yp-resources). 
+Here are the reference pages for setting up a Yocto building environment: [What You Need and How You Get It](https://www.yoctoproject.org/docs/current/yocto-project-qs/yocto-project-qs.html#yp-resources).
+
+An additional requirement to crosscompile some DirectFB applications, is the command 'directfb-csource'. In Ubuntu 14.04, this command is provided by 'libdirectfb-dev' package.
 
 ## Clone the source scripts
 
