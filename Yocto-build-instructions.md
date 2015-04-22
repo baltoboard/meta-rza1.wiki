@@ -88,11 +88,17 @@ When buildinf for XIP the following settings are also needed
     TCLIBC ?= 'uclibc'
     DISTRO ?= 'poky-tiny'
     DISTRO_FEATURES_append += " directfb"
+    DISTRO_FEATURES_remove += " pulseaudio"
 
 We found that additional local.conf changes are needed for adding packages as libav. You can add the following line at the end of the file:
 
     [...]
     LICENSE_FLAGS_WHITELIST += "commercial"
+
+Remember to add the following settings if you need build statistics
+
+    INHERIT += "buildhistory"
+    BUILDHISTORY_COMMIT = "1"
 
 ## Start building
 
