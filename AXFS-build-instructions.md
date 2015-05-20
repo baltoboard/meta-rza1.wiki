@@ -23,16 +23,16 @@ Copy the utility somewhere in your $PATH folders
 
 ## Generate your AXFS
 
-Go somewhere in your workspace and create e teporary directory
+Go somewhere in your workspace and create e temporary directory
 
-    mkdir tmp_tootfs
+    mkdir tmp_rootfs
 
-Extract the tar.bz2 image previously geneareted
+Extract the tar.bz2 image previously generated
 
-    cd tmp_tootfs
+    cd tmp_rootfs
     tar xvf <your_build_directory>/tmp/deploy/images/balto-xip/balto-directfb-demo-image-balto-xip.tar.bz2
     cd ..
 
 Generate your AXFS
 
-    mkfs.axfs -a tmp_tootfs rootfs.bin
+    mkfs.axfs -a tmp_rootfs rootfs.bin
