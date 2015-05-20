@@ -19,7 +19,7 @@ Compile the utility
 
 Copy the utility somewhere in your $PATH folders
 
-    cp mkfs.axfs /usr/local/bin
+    sudo cp mkfs.axfs /usr/local/bin
 
 ## Generate your AXFS
 
