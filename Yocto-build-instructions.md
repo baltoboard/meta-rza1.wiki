@@ -104,6 +104,10 @@ Remember to add the following settings if you need build statistics
 
 Build directfb demo image:
 
+    bitbake balto-qt5-demo-image
+
+or Qt5 demo image:
+
     bitbake balto-directfb-demo-image
 
 All the output files will be located in 
