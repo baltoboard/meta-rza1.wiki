@@ -10,7 +10,7 @@ To generate an AXFS got through the following steps
 
 Clone the source code
 
-    git clone https://code.google.com/p/axfs/
+    git clone https://github.com/jaredeh/axfs.git
 
 Compile the utility
 
