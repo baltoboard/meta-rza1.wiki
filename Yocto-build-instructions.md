@@ -16,10 +16,10 @@ Clone yocto/poky git repository
 
     git clone git://git.yoctoproject.org/poky
 
-Checkout proper tag, here we specify fido
+Checkout proper tag, here we specify jethro
 
     cd poky
-    git checkout remotes/origin/fido -b fido_rza1
+    git checkout remotes/origin/jethro -b jethro_rza1
 
 Clone meta-openembedded git repository
 
@@ -28,7 +28,7 @@ Clone meta-openembedded git repository
 Checkout proper meta-openembedded branch
 
     cd meta-openembedded
-    git checkout remotes/origin/fido -b fido_rza1
+    git checkout remotes/origin/jethro -b jethro_rza1
     # come back to the "poky" directory for next steps
     cd ..
 
