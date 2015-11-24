@@ -32,6 +32,17 @@ Checkout proper meta-openembedded branch
     # come back to the "poky" directory for next steps
     cd ..
 
+Clone meta-qt5 git repository
+
+    git clone http://github.com/meta-qt5/meta-qt5.git
+
+Checkout proper meta-qt5 branch
+
+    cd meta-qt5
+    git checkout origin/jethro -b jethro_rza1
+    # come back to the "poky" directory for next steps
+    cd ..
+
 Clone meta-rza1 layer:
 
     git clone http://github.com/baltoboard/meta-rza1
@@ -66,6 +77,7 @@ Add meta-rza1 layer to bblayer configuration file by editing the conf/bblayers.c
       <your_workspace_location>/poky/meta-yocto-bsp \
       <your_workspace_location>/poky/meta-openembedded/meta-oe \
       <your_workspace_location>/poky/meta-openembedded/meta-webserver \
+      <your_workspace_location>/poky/meta-qt5 \
       <your_workspace_location>/poky/meta-rza1 \
       "
 
