@@ -88,6 +88,8 @@ Edit local.conf file to specify the machine, location of source archives and pac
     [...]
     DL_DIR ?= "<your_download_directory_path>"
 
+Please be careful about DL_DIR syntax. If you specify this option, it **MUST** be an absolute path as _$(TOPDIR)/myfolder_ or _/home/user/yocto_downloads_.
+
 Here are the machines that are supported:
 
     MACHINE ??= "balto-xip"
