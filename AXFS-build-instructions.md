@@ -30,7 +30,7 @@ Go somewhere in your workspace and create e temporary directory
 Extract the tar.bz2 image previously generated
 
     cd tmp_rootfs
-    tar xvf <your_build_directory>/tmp/deploy/images/balto-xip/balto-directfb-demo-image-balto-xip.tar.bz2
+    tar xvf <your_build_directory>/tmp/deploy/images/balto-xip/balto-qt5-demo-image-balto-xip.tar.bz2
     cd ..
 
 Generate your AXFS
